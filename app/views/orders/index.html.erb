@@ -20,7 +20,7 @@
   <hr>
 <% end %>
 
-<%= paginate @orders %>
+<%= paginate @orders, params: { search: params[:search]} %>
 
 <br>
 

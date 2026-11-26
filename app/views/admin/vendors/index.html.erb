@@ -13,4 +13,4 @@
 
 <% end %>
 
-<%== pagy_nav(@pagy) %>
+<%== pagy_nav(@pagy, anchor_string: request.query_string.presence) %>
