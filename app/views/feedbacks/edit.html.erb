@@ -1,0 +1,17 @@
+<h1>Edit Feedback</h1>
+
+<%= form_with model: @feedback do |f| %>
+  <div>
+    <%= f.label :rating %>
+    <%= f.select :rating, (1..5).to_a %>
+  </div>
+
+  <div>
+    <%= f.label :message %>
+    <%= f.text_area :message %>
+  </div>
+
+  <%= f.submit "Update Feedback" %>
+<% end %>
+
+<%= link_to "Back", feedbacks_path %>

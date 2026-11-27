@@ -2,6 +2,7 @@ class Product < ApplicationRecord
   belongs_to :vendor
 
   has_many :product_variants, dependent: :destroy
+  has_many :feedbacks, as: :feedbackable, dependent: :destroy
   accepts_nested_attributes_for :product_variants, allow_destroy: true
 
 

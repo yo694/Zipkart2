@@ -1,0 +1,32 @@
+<h1>My Feedback</h1>
+
+<%= link_to "Submit Feedback", new_feedback_path %>
+
+
+<%= form_with url: feedbacks_path, method: :get do |f| %>
+  <%= f.text_field :search,
+      value: params[:search],
+      placeholder: "Search feedback..." %>
+  <%= f.submit "Search" %>
+<% end %>
+
+
+<% @feedbacks.each do |feedback| %>
+  <div>
+    <p>
+      Feedback For: <%= feedback.feedbackable_type %>
+    </p>
+
+    <p>Rating: <%= feedback.rating %>/5</p>
+
+    <p>Message: <%= feedback.message %></p>
+
+    <%= link_to "View", feedback_path(feedback) %>
+    <%= link_to "Edit", edit_feedback_path(feedback) %>
+    <%= button_to "Delete", feedback_path(feedback), method: :delete,
+        data: { turbo_confirm: "Are you sure?" } %>
+  </div>
+  <hr>
+<% end %>
+
+<%= paginate @feedbacks, params: { search: params[:search] } %>

@@ -7,6 +7,7 @@ class User < ApplicationRecord
   has_one :vendor, dependent: :destroy
   has_one :cart,dependent: :destroy
   has_many :orders, dependent: :destroy
+  has_many :feedbacks, dependent: :destroy
 
 
 

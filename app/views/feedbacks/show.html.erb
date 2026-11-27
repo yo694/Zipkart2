@@ -1,0 +1,15 @@
+<h1>Feedback Details</h1>
+<p>
+  <strong>Feedback For:</strong>
+  <%= @feedback.feedbackable_type %>
+</p>
+<p>
+  <strong>Rating:</strong>
+  <%= @feedback.rating %>/5
+</p>
+<p>
+  <strong>Message:</strong>
+  <%= @feedback.message %>
+</p>
+<%= link_to "Edit", edit_feedback_path(@feedback) %>
+<%= link_to "Back", feedbacks_path %>
