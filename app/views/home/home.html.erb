@@ -8,7 +8,7 @@
 <%= link_to "Give Product Feedback",
       new_feedback_path(feedback: { feedbackable: "Product-#{Product.first&.id}" }) if Product.exists? %>
   <% if current_user.vendor.present? %>
-  <%= link_to "Switch to Vendor Account", vendor_path %>
+  <%= link_to "Switch to Vendor Account", vendor_home_path %>
   <% else %>
   <p> Want to register as a vendor? </p>
   <%= link_to "Become Vendor" , new_vendor_path %>

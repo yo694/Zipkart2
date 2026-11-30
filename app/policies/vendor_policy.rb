@@ -12,4 +12,15 @@ class VendorPolicy < ApplicationPolicy
     user.present? && user.vendor.nil?
   end
 
+  def edit?
+    user.present? && user.vendor&.persisted?
+  end
+  
+  def update?
+    user.present? && user.vendor&.persisted?
+  end
+
+  def show?
+    user.present? && user.vendor&.persisted?
+  end
 end

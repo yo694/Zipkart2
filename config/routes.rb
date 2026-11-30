@@ -7,7 +7,7 @@ Rails.application.routes.draw do
   devise_for :admins , skip: [:registrations]
   get 'home/home'
   devise_for :users
-  resources :vendors, only: [:new , :create]
+  resources :vendors, only: [:new , :create ,:show, :edit, :update]
   resources :products
   resources :carts, only: [:show, :edit, :update, :destroy] do
     member do
@@ -23,7 +23,7 @@ Rails.application.routes.draw do
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
-  get "vendor", to: "vendors#home", as: :vendor
+  get "vendor", to: "vendors#home", as: :vendor_home
   # Defines the root path route ("/")
   # root "posts#index"
   root "home#home"

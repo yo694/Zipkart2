@@ -2,3 +2,4 @@
 <h2> welcome, <%= current_user.name %> </h2>
 <%= link_to "View My Products", products_path %>
 <%= link_to "Add Product", new_product_path %>
+<%= link_to "Manage Business Documents", edit_vendor_path(current_user.vendor) %>

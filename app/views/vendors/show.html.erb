@@ -1,0 +1,29 @@
+<h1>Vendor Details</h1>
+
+<p>
+  <strong>Business Name:</strong>
+  <%= @vendor.bussiness_name %>
+</p>
+
+<p>
+  <strong>Business Description:</strong>
+  <%= @vendor.bussiness_description %>
+</p>
+
+<p>
+  <strong>GST ID:</strong>
+  <%= @vendor.gst_id %>
+</p>
+
+<h2>Business Documents</h2>
+
+<% if @vendor.documents.attached? %>
+  <% @vendor.documents.each do |document| %>
+    <p>
+      <%= link_to document.filename,
+          rails_blob_path(document, disposition: "attachment") %>
+    </p>
+  <% end %>
+<% else %>
+  <p>No documents uploaded.</p>
+<% end %>

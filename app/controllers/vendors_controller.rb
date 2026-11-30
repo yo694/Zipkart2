@@ -1,7 +1,7 @@
-
 class VendorsController < ApplicationController
   before_action :authenticate_user!
   before_action :check_existing_vendor, only: [:new, :create]
+  before_action :set_vendor, only: [:edit, :update]
   before_action :authorize_resource
   before_action :prepare_vendor, only: [:new, :create]
 
@@ -14,11 +14,27 @@ class VendorsController < ApplicationController
   def create
     if @vendor.save
       AdminMailer.with(vendor_id: @vendor.id).vendor_registered.deliver_now
-      redirect_to vendor_path, notice: "Vendor Registered Successfully!!"
+      redirect_to vendor_home_path, notice: "Vendor Registered Successfully!!"
     else
       render :new, status: :unprocessable_entity
     end
   end
+
+  def edit
+  end
+  
+  def show
+  @vendor = current_user.vendor
+end
+
+  def update
+    if @vendor.update(vendor_params)
+      redirect_to @vendor, notice: "Documents updated successfully"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
 
   private
 
@@ -30,6 +46,11 @@ class VendorsController < ApplicationController
     end
   end
 
+  def set_vendor
+    @vendor = current_user.vendor
+  end
+
+
   def authorization_resource
     Vendor
   end
@@ -38,13 +59,14 @@ class VendorsController < ApplicationController
     params.require(:vendor).permit(
       :bussiness_name,
       :bussiness_description,
-      :gst_id
+      :gst_id,
+      documents: []
     )
   end
 
   def check_existing_vendor
     if current_user.vendor.present?
-      redirect_to vendor_path, alert: "You are already registered as a vendor"
+      redirect_to vendor_home_path, alert: "You are already registered as a vendor"
     end
   end
 end

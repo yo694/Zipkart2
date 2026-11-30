@@ -1,4 +1,5 @@
 <h1>Register as a Vendor</h1>
+
 <%= form_with model: @vendor, url: vendors_path do |f| %>
   <div>
     <%= f.label :bussiness_name %>
@@ -16,7 +17,11 @@
   </div>
 
   <div>
-    <%= f.submit "Register as Vendor" %>
+    <%= f.label :documents, "Business Documents" %>
+    <%= f.file_field :documents, multiple: true %>
   </div>
 
+  <div>
+    <%= f.submit "Register as Vendor" %>
+  </div>
 <% end %>
