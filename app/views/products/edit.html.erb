@@ -11,6 +11,23 @@
     <%= f.text_area :description %>
   </p>
 
+  <h3>Product Images</h3>
+
+  <% if @product.images.attached? %>
+    <% @product.images.each do |image| %>
+      <p>
+        <%= image_tag image, width: 150 %>
+      </p>
+    <% end %>
+  <% else %>
+    <p>No images uploaded.</p>
+  <% end %>
+
+  <p>
+    <%= f.label :images, "Upload More Images" %>
+    <%= f.file_field :images, multiple: true %>
+  </p>
+
   <h3>Product Variants</h3>
 
   <%= f.fields_for :product_variants do |v| %>

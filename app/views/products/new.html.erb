@@ -11,6 +11,11 @@
     <%= f.text_area :description %>
   </p>
 
+  <p>
+    <%= f.label :images, "Product Images" %>
+    <%= f.file_field :images, multiple: true %>
+  </p>
+
   <h3>Product Variant</h3>
 
   <%= f.fields_for :product_variants do |v| %>

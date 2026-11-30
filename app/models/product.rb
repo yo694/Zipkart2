@@ -4,6 +4,7 @@ class Product < ApplicationRecord
   has_many :product_variants, dependent: :destroy
   has_many :feedbacks, as: :feedbackable, dependent: :destroy
   accepts_nested_attributes_for :product_variants, allow_destroy: true
+  has_many_attached :images
 
 
   validates :product_name , presence: true

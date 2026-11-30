@@ -77,6 +77,7 @@ class ProductsController < ApplicationController
     params.require(:product).permit(
       :product_name,
       :description,
+      images: [],
       product_variants_attributes: [
         :id,
         :colour,
