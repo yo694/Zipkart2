@@ -8,7 +8,10 @@ Rails.application.routes.draw do
   get 'home/home'
   devise_for :users
   resources :vendors, only: [:new , :create ,:show, :edit, :update]
-  resources :products
+  resources :products do
+    delete :remove_image, on: :member
+  end
+  
   resources :carts, only: [:show, :edit, :update, :destroy] do
     member do
       get :checkout

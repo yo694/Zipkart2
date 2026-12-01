@@ -1,7 +1,7 @@
 class ProductsController < ApplicationController
   before_action :authenticate_user!
 
-  before_action :set_product, only: [:show, :edit, :update, :destroy]
+  before_action :set_product, only: [:show, :edit, :update, :destroy , :remove_image]
   before_action :prepare_product, only: [:new, :create]
   before_action :authorize_resource
 
@@ -49,6 +49,12 @@ class ProductsController < ApplicationController
   def destroy
     @product.destroy
     redirect_to products_path, notice: "Product deleted successfully"
+  end
+
+  def remove_image
+    image = @product.images.find(params[:image_id])
+    image.purge
+    redirect_to edit_product_path(@product), notice: "Image removed successfully"
   end
 
   private

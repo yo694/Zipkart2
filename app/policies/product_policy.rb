@@ -29,6 +29,11 @@ class ProductPolicy < ApplicationPolicy
     edit?
   end
 
+  def remove_image?
+    update?
+  end
+  
+
   class Scope < ApplicationPolicy::Scope
     def resolve
       if user.vendor.present?
