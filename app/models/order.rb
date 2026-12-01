@@ -3,6 +3,7 @@ class Order < ApplicationRecord
   has_many :order_items, dependent: :destroy
   has_many :feedbacks, as: :feedbackable, dependent: :destroy
   accepts_nested_attributes_for :order_items , allow_destroy: true
+  has_one_attached :invoice
 
   validates :total_amount, numericality: {greater_than_or_equal_to: 0}
 

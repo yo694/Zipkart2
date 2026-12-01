@@ -52,6 +52,15 @@ class OrdersController < ApplicationController
       )
 
       if @order.persisted?
+
+        File.open(Rails.root.join("tmp/sample_invoice.pdf")) do |file|
+          @order.invoice.attach(
+            io: file,
+            filename: "invoice.pdf",
+            content_type: "application/pdf"
+            )
+        end
+
         OrderMailer.with(order_id: @order.id).order_confirmation.deliver_now
 
         @cart.destroy

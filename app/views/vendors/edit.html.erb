@@ -15,7 +15,14 @@
 
 <h2>Upload Documents</h2>
 
-<%= form_with model: @vendor, url: vendor_path, method: :patch do |f| %>
+<%= form_with model: @vendor, url: vendor_path(@vendor), method: :patch do |f| %>
+
+  <% @vendor.documents.each do |document| %>
+    <%= f.hidden_field :documents,
+        multiple: true,
+        value: document.signed_id %>
+  <% end %>
+
   <p>
     <%= f.label :documents, "Select Documents" %>
     <%= f.file_field :documents, multiple: true %>
@@ -23,3 +30,5 @@
 
   <%= f.submit "Upload Documents" %>
 <% end %>
+
+<%= link_to "Back to Vendor Home", vendor_home_path %>
