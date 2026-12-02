@@ -1,3 +1,4 @@
+
 <h1>Vendor Details</h1>
 
 <p>
@@ -18,12 +19,52 @@
 <h2>Business Documents</h2>
 
 <% if @vendor.documents.attached? %>
+
   <% @vendor.documents.each do |document| %>
+
     <p>
-      <%= link_to document.filename,
-          rails_blob_path(document, disposition: "attachment") %>
+      <strong><%= document.filename %></strong>
     </p>
+
+    <h3>Redirect Mode</h3>
+
+    <p>
+      <%= link_to "View Document",
+          rails_blob_path(
+            document,
+            disposition: "inline"
+          ) %>
+    </p>
+
+    <p>
+      <%= link_to "Download Document",
+          rails_blob_path(
+            document,
+            disposition: "attachment"
+          ) %>
+    </p>
+
+    <h3>Proxy Mode</h3>
+
+    <p>
+      <%= link_to "View via Proxy",
+          rails_storage_proxy_path(document) %>
+    </p>
+
+    <p>
+      <%= link_to "Download via Proxy",
+          rails_storage_proxy_path(
+            document,
+            disposition: "attachment"
+          ) %>
+    </p>
+
+    <hr>
+
   <% end %>
+
 <% else %>
+
   <p>No documents uploaded.</p>
+
 <% end %>
