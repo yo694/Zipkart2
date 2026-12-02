@@ -5,7 +5,10 @@
 <% if @product.images.attached? %>
   <% @product.images.each do |image| %>
     <p>
-      <%= image_tag image, width: 150 %>
+      <%= image_tag product_image_path(
+            product_id: @product.id,
+            id: image.id
+          ), width: 150 %>
 
       <%= button_to "Remove Image",
           remove_image_product_path(@product, image_id: image.id),

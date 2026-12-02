@@ -30,35 +30,19 @@
 
     <p>
       <%= link_to "View Document",
-          rails_blob_path(
-            document,
+          vendor_document_path(
+            document.id,
             disposition: "inline"
           ) %>
     </p>
 
     <p>
       <%= link_to "Download Document",
-          rails_blob_path(
-            document,
+          vendor_document_path(
+            document.id,
             disposition: "attachment"
           ) %>
     </p>
-
-    <h3>Proxy Mode</h3>
-
-    <p>
-      <%= link_to "View via Proxy",
-          rails_storage_proxy_path(document) %>
-    </p>
-
-    <p>
-      <%= link_to "Download via Proxy",
-          rails_storage_proxy_path(
-            document,
-            disposition: "attachment"
-          ) %>
-    </p>
-
     <hr>
 
   <% end %>

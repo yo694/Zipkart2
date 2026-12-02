@@ -6,7 +6,10 @@
   <% @vendor.documents.each do |document| %>
     <p>
       <%= link_to document.filename,
-          rails_blob_path(document, disposition: "attachment") %>
+          vendor_document_path(
+            document.id,
+            disposition: "attachment"
+          ) %>
     </p>
   <% end %>
 <% else %>

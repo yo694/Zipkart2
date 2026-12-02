@@ -6,7 +6,10 @@
 
 <% if @product.images.attached? %>
   <% @product.images.each do |image| %>
-    <%= image_tag image, width: 200 %>
+  <%= image_tag product_image_path(
+      product_id: @product.id,
+      id: image.id
+    ), width: 200 %>
   <% end %>
 <% else %>
   <p>No images uploaded.</p>

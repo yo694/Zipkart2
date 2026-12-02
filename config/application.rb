@@ -23,5 +23,7 @@ module Zipkart2
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+    ##config.active_storage.resolve_model_to_route = :rails_storage_redirect
+    config.active_storage.draw_routes = false
   end
 end

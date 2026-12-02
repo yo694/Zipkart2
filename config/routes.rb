@@ -30,9 +30,13 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   root "home#home"
+  get "vendor_documents/:id", to: "vendor_documents#show", as: :vendor_document
 
   if Rails.env.development?
     mount LetterOpenerWeb::Engine, at: "/letter_opener"
   end
+  get "products/:product_id/images/:id",
+  to: "product_images#show",
+  as: :product_image
 
 end
