@@ -40,4 +40,12 @@ Rails.application.routes.draw do
   to: "product_images#show",
   as: :product_image
 
+  post "/rails/active_storage/direct_uploads",
+  to: "active_storage/direct_uploads#create",
+  as: :rails_direct_uploads
+
+  put "/rails/active_storage/disk/:encoded_token",
+  to: "active_storage/disk#update",
+  as: :update_rails_disk_service
+
 end
