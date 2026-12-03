@@ -11,6 +11,22 @@ class VendorDocumentsController < ApplicationController
     disposition: disposition
   end
 
+  def preview
+    unless @document.representable?
+      redirect_to vendor_path, alert: "Preview not available"
+      return 
+    end
+
+    representation = @document.representation(resize_to_limit: [600,600]).processed
+
+    send_data representation.download,
+    filename: representation.filename.to_s,
+    type: representation.content_type,
+    disposition: "inline"
+  end
+  
+
+
   private
 
   def set_document

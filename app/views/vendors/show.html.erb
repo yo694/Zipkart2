@@ -43,7 +43,15 @@
             disposition: "attachment"
           ) %>
     </p>
-    <hr>
+    <h3>Document Preview</h3>
+    <% if document.representable? %>
+    <%= image_tag vendor_document_preview_path(document.id),
+      alt: "Preview of #{document.filename}" %>
+    <% else %>
+      <p>Preview not available for this file.</p>
+    <% end %>
+ <hr>
+
 
   <% end %>
 

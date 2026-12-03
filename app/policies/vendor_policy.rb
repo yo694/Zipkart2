@@ -23,4 +23,8 @@ class VendorPolicy < ApplicationPolicy
   def show?
     user.present? && user.vendor&.persisted?
   end
+
+  def preview?
+    user.present? && user.vendor&.persisted?
+  end
 end

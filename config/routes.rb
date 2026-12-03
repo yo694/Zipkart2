@@ -31,6 +31,7 @@ Rails.application.routes.draw do
   # root "posts#index"
   root "home#home"
   get "vendor_documents/:id", to: "vendor_documents#show", as: :vendor_document
+  get "vendor_documents/:id/preview",to: "vendor_documents#preview",as: :vendor_document_preview
 
   if Rails.env.development?
     mount LetterOpenerWeb::Engine, at: "/letter_opener"
