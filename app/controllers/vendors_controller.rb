@@ -25,12 +25,16 @@ class VendorsController < ApplicationController
   
   def show
   @vendor = current_user.vendor
-end
+  end
 
   def update
     if @vendor.update(vendor_params)
       redirect_to @vendor, notice: "Documents updated successfully"
     else
+      @vendor.documents.each do |document|
+        Rails.logger.debug "FILE: #{document.filename} | TYPE: #{document.content_type}"
+      end
+      Rails.logger.debug "VENDOR ERRORS: #{@vendor.errors.full_messages}"
       render :edit, status: :unprocessable_entity
     end
   end

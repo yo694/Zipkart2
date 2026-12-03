@@ -11,6 +11,7 @@ class Vendor < ApplicationRecord
     application/vnd.openxmlformats-officedocument.wordprocessingml.document
     application/vnd.ms-excel
     application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    image/png
   ].freeze
 
   validate :acceptable_documents
