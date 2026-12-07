@@ -10,10 +10,12 @@
 <% end %>
 
 <% @products.each do |product| %>
+<% cache product do %>
   <h3><%= product.product_name %></h3>
   <p><%= product.description %></p>
-
+  <p>Fragment generated at: <%= Time.current %></p>
   <%= link_to "View", product_path(product) %>
+  <% end %>
 
   <% if current_user.vendor %>
     <%= link_to "Edit", edit_product_path(product) %>
