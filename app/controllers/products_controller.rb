@@ -14,8 +14,14 @@ class ProductsController < ApplicationController
       @products = @products.where("product_name LIKE ?", search)
    end
 
+  @product_count,@cache_timestamp = Rails.cache.fetch(
+    ["product_counts", current_user.id, params[:search]],expires_in: 1.minutes) do
+     [ @products.count,Time.current]
+    end
+
     @products = @products.page(params[:page]).per(10)
   end
+
 
   def show
   end
