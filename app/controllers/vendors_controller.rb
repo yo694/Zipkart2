@@ -25,6 +25,7 @@ class VendorsController < ApplicationController
   
   def show
   @vendor = current_user.vendor
+  fresh_when(@vendor)
   end
 
   def update
