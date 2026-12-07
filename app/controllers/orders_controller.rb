@@ -21,58 +21,22 @@ class OrdersController < ApplicationController
 
   def show
   end
-
+  
   def create
-    @cart = current_user.cart
+    @order = PlaceOrderService.new(current_user).call
+    redirect_to @order, notice: "Order placed successfully!"
+  
+  rescue PlaceOrderService::CartNotFoundError => e
+    redirect_to products_path, alert: e.message
 
-    if @cart
-      @cart_items = @cart.cart_items
+  rescue PlaceOrderService::EmptyCartError => e
+    redirect_to products_path, alert: e.message
 
-      if @cart_items.empty?
-        redirect_to products_path, alert: "Your cart is empty. Add products to place order"
-        return
-      end
+  rescue PlaceOrderService::InsufficientStockError => e
+    redirect_to products_path, alert: e.message
 
-      @total_amount = @cart_items.sum do |item|
-        item.price * item.qty
-      end
-
-      order_items_attributes = @cart_items.map do |item|
-        {
-          product_variant_id: item.product_variant_id,
-          qty: item.qty,
-          price: item.price
-        }
-      end
-
-      @order = current_user.orders.create(
-        total_amount: @total_amount,
-        status: :pending,
-        order_items_attributes: order_items_attributes
-      )
-
-      if @order.persisted?
-
-        File.open(Rails.root.join("tmp/sample_invoice.pdf")) do |file|
-          @order.invoice.attach(
-            io: file,
-            filename: "invoice.pdf",
-            content_type: "application/pdf"
-            )
-        end
-
-        OrderMailer.with(order_id: @order.id).order_confirmation.deliver_now
-
-        @cart.destroy
-
-        redirect_to @order, notice: "Order placed successfully!"
-      else
-        redirect_to products_path, alert: "Order could not be placed. please try again"
-      end
-
-    else
-      redirect_to products_path, alert: "Cart does not exist."
-    end
+  rescue ActiveRecord::RecordInvalid
+    redirect_to products_path, alert: "Order could not be placed. Please try again."
   end
 
   private
