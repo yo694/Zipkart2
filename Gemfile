@@ -73,3 +73,4 @@ gem 'pundit'
 gem 'kaminari'
 gem 'pagy', '~> 9.4'
 gem 'image_processing', '~> 1.2'
+gem "solid_cache", "= 0.7.0"
