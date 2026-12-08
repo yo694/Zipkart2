@@ -20,10 +20,27 @@ class ProductsController < ApplicationController
     end
 
     @products = @products.page(params[:page]).per(10)
+
+    respond_to do |format|
+      format.html
+      format.json do
+        render json: @products.as_json(
+          only: [:id, :product_name, :description]
+        )
+      end
+    end
   end
 
 
   def show
+    respond_to do |format|
+      format.html
+      format.json do
+        render json: @product.as_json(
+          only: [:id, :product_name, :description]
+          )
+        end
+    end
   end
 
   def new
