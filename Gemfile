@@ -74,3 +74,8 @@ gem 'kaminari'
 gem 'pagy', '~> 9.4'
 gem 'image_processing', '~> 1.2'
 gem "solid_cache", "= 0.7.0"
+
+gem "sidekiq", "~> 8.1"
+
+gem "json", "~> 2.21"
+gem "dotenv-rails"

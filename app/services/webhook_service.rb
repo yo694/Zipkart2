@@ -30,11 +30,14 @@ class WebhookService
     ) do |http|
       http.request(request)
     end
+    
+    unless response.is_a?(Net::HTTPSuccess)
+      raise "Webhook failed with HTTP status #{response.code}"
+    end
 
     Rails.logger.info("Webhook response: #{response.code}")
     Rails.logger.info("Webhook body: #{response.body}")
 
-  rescue StandardError => e
-    Rails.logger.error("Webhook failed: #{e.class} - #{e.message}")
+    response
   end
 end
