@@ -64,7 +64,16 @@ class PlaceOrderService
 
     OrderMailer.with(order_id: @order.id)
                .order_confirmation.deliver_now
-
+               
+    WebhookService.call(
+      event: "order.created",
+      data: {
+      order_id: @order.id,
+      customer_id: @order.user_id,
+      total_amount: @order.total_amount,
+      status: @order.status
+  }
+)          
     @order
   end
 end
