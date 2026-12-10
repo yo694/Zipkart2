@@ -79,3 +79,5 @@ gem "sidekiq", "~> 8.1"
 
 gem "json", "~> 2.21"
 gem "dotenv-rails"
+
+gem "jwt", "~> 3.4"

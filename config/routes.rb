@@ -48,4 +48,11 @@ Rails.application.routes.draw do
   to: "active_storage/disk#update",
   as: :update_rails_disk_service
 
+  namespace :api do
+    namespace :v1 do
+      post "login", to: "auth#login"
+      resources :products, only: [:index, :show, :create, :update, :destroy]
+    end
+  end
+
 end
